@@ -30,6 +30,17 @@ dependencies = [
     "PyYAML>=5.4.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.7.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "types-requests",
+    "types-PyYAML",
+]
+
 [project.urls]
 Homepage = "https://github.com/slauger/gitops-replacer"
 Documentation = "https://github.com/slauger/gitops-replacer#readme"
@@ -43,8 +54,38 @@ gitops-replacer = "gitops_replacer.__main__:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+]
+
+[tool.black]
+line-length = 100
+
+[tool.mypy]
+warn_return_any = true
+warn_unused_configs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
+version_variables = ["src/gitops_replacer/__init__.py:__version__"]
 build_command = "pip install build && python -m build"
 commit_parser = "angular"
 major_on_zero = true
