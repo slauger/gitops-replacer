@@ -45,6 +45,7 @@ where = ["src"]
 
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
+version_variables = ["src/gitops_replacer/__init__.py:__version__"]
 build_command = "pip install build && python -m build"
 commit_parser = "angular"
 major_on_zero = true
