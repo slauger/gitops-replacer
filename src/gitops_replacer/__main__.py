@@ -83,12 +83,15 @@ def replace_marked_value(
             if value_match:
                 prefix = value_match.group(1)  # "    version: " or "  - name: "
                 quote_open = value_match.group(2)  # " or ' or empty
-                old_value = value_match.group(3).rstrip()  # the actual value (stripped)
+                raw_value = value_match.group(3)
+                old_value = raw_value.rstrip()  # the actual value (stripped)
+                # whitespace between an unquoted value and its inline comment
+                padding = "" if quote_open else raw_value[len(old_value) :]
                 quote_close = value_match.group(4)  # " or ' or empty
                 suffix = value_match.group(5) or ""  # inline comment if any
 
                 if old_value != new_value:
-                    line = f"{prefix}{quote_open}{new_value}{quote_close}{suffix}"
+                    line = f"{prefix}{quote_open}{new_value}{quote_close}{padding}{suffix}"
                     changed = True
 
         result.append(line)
